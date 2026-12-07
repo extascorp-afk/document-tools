@@ -30,6 +30,7 @@ Try the converters free in your browser at **[hackthehydra.com](https://hacktheh
 | [`robots-sitemap-checker`](robots-sitemap-checker) | Validate robots.txt and the XML sitemaps it declares (blocked site, broken Sitemap lines, 50k limit, bad lastmod, duplicates, dead URLs), in bulk | [apify.com/extas_corp/robots-sitemap-checker](https://apify.com/extas_corp/robots-sitemap-checker) |
 | [`social-preview-checker`](social-preview-checker) | Check Open Graph and Twitter Card tags of many pages (missing or duplicate tags, og:url vs canonical) and test the share image (status, type, dimensions, ratio, 8 MB limit) | [apify.com/extas_corp/social-preview-checker](https://apify.com/extas_corp/social-preview-checker) |
 | [`hreflang-checker`](hreflang-checker) | Validate hreflang tags of many pages (codes, self-reference, x-default, canonical conflicts) and check every alternate for status, redirects and return links | [apify.com/extas_corp/hreflang-checker](https://apify.com/extas_corp/hreflang-checker) |
+| [`structured-data-validator`](structured-data-validator) | Check the JSON-LD structured data of many pages: invalid JSON, missing required and recommended properties for Google rich results (Product, Article, Breadcrumb, Event, JobPosting, Recipe, Video, LocalBusiness, reviews) | [apify.com/extas_corp/structured-data-validator](https://apify.com/extas_corp/structured-data-validator) |
 
 Each folder holds the documentation of one tool: inputs, output fields, examples and FAQ.
 
