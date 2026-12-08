@@ -18,7 +18,7 @@ Paste a list of pages and get, for each one, the **schema.org types found in its
 - `FAQPage` gets a warning: Google no longer shows the FAQ rich result (see [Google's FAQ documentation page](https://developers.google.com/search/docs/appearance/structured-data/faqpage)).
 - Errors are reported per page, they never stop the run.
 - **Safe by design**: hosts that resolve to private, local or link-local addresses are refused (also after a redirect). Pages are read up to 5 MB.
-- **Free during launch**: no per-page fee at the moment, you only pay Apify platform usage (covered by the Free plan's monthly credit for normal use).
+- **Cheap**: $0.30 per 1,000 pages checked, pay per result.
 
 ## Input example
 
@@ -73,7 +73,7 @@ VideoObject: missing required property uploadDate
 
 ## Pricing
 
-**Free during launch**: no per-page fee, only Apify platform usage. A price per checked page may be introduced later, with advance notice.
+**$0.0003 per page checked** ($0.30 per 1,000 pages), pay per event. Every URL you submit produces one result and counts as one page, including pages that return an error. Apify's Free plan includes monthly credit that covers small runs.
 
 ## Limits
 
