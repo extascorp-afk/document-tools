@@ -31,6 +31,7 @@ Try the converters free in your browser at **[hackthehydra.com](https://hacktheh
 | [`social-preview-checker`](social-preview-checker) | Check Open Graph and Twitter Card tags of many pages (missing or duplicate tags, og:url vs canonical) and test the share image (status, type, dimensions, ratio, 8 MB limit) | [apify.com/extas_corp/social-preview-checker](https://apify.com/extas_corp/social-preview-checker) |
 | [`hreflang-checker`](hreflang-checker) | Validate hreflang tags of many pages (codes, self-reference, x-default, canonical conflicts) and check every alternate for status, redirects and return links | [apify.com/extas_corp/hreflang-checker](https://apify.com/extas_corp/hreflang-checker) |
 | [`structured-data-validator`](structured-data-validator) | Check the JSON-LD structured data of many pages: invalid JSON, missing required and recommended properties for Google rich results (Product, Article, Breadcrumb, Event, JobPosting, Recipe, Video, LocalBusiness, reviews) | [apify.com/extas_corp/structured-data-validator](https://apify.com/extas_corp/structured-data-validator) |
+| [`mixed-content-checker`](mixed-content-checker) | Find the http:// scripts, stylesheets, iframes, images, forms and links left on many HTTPS pages, sorted by what browsers do with them (blocked or auto-upgraded), and test whether each resource works over https:// | [apify.com/extas_corp/mixed-content-checker](https://apify.com/extas_corp/mixed-content-checker) |
 
 Each folder holds the documentation of one tool: inputs, output fields, examples and FAQ.
 
