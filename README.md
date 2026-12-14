@@ -32,6 +32,7 @@ Try the converters free in your browser at **[hackthehydra.com](https://hacktheh
 | [`hreflang-checker`](hreflang-checker) | Validate hreflang tags of many pages (codes, self-reference, x-default, canonical conflicts) and check every alternate for status, redirects and return links | [apify.com/extas_corp/hreflang-checker](https://apify.com/extas_corp/hreflang-checker) |
 | [`structured-data-validator`](structured-data-validator) | Check the JSON-LD structured data of many pages: invalid JSON, missing required and recommended properties for Google rich results (Product, Article, Breadcrumb, Event, JobPosting, Recipe, Video, LocalBusiness, reviews) | [apify.com/extas_corp/structured-data-validator](https://apify.com/extas_corp/structured-data-validator) |
 | [`mixed-content-checker`](mixed-content-checker) | Find the http:// scripts, stylesheets, iframes, images, forms and links left on many HTTPS pages, sorted by what browsers do with them (blocked or auto-upgraded), and test whether each resource works over https:// | [apify.com/extas_corp/mixed-content-checker](https://apify.com/extas_corp/mixed-content-checker) |
+| [`http2-http3-checker`](http2-http3-checker) | Check which HTTP versions many sites really offer: HTTP/2 by TLS handshake (ALPN), HTTP/3 by Alt-Svc header, HTTPS DNS record and a real QUIC probe on UDP, plus gzip, Brotli and Zstandard compression | [apify.com/extas_corp/http2-http3-checker](https://apify.com/extas_corp/http2-http3-checker) |
 
 Each folder holds the documentation of one tool: inputs, output fields, examples and FAQ.
 
