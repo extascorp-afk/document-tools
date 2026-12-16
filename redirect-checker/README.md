@@ -7,6 +7,7 @@ No login, no browser, no proxies: plain HTTP requests, headers only (page bodies
 - Full chain per URL, e.g. `301 > 302 > 200`, with the URL and `Location` of each hop
 - SEO warnings: chains longer than 1 hop, temporary redirects (302/303/307) where a 301/308 is expected, HTTPS to HTTP downgrades, redirect loops, too many redirects
 - **Migration validation**: `matchesExpected` is true only when the chain ends on your expected URL with a 200
+- **Soft 404 detection**: once per destination site, a page that cannot exist is requested. If the site answers 200 (some CMS templates and single-page apps do), `siteHasSoft404` is true and a warning says that a 200 does not prove your new page exists
 - DNS, TLS and timeout errors are reported per URL, they never stop the run
 - One `ok` column to filter on: final status < 400, no loop, and expected target matched (if given)
 - Parallel checks (up to 50 at once), custom User-Agent to test bot-specific redirects
@@ -42,6 +43,7 @@ Migration redirect map (paste two columns from a spreadsheet, or use `->`). The 
   ],
   "statusChain": "301 > 200",
   "timeMs": 281,
+  "siteHasSoft404": null,
   "warnings": [],
   "error": null,
   "expectedUrl": "https://apify.com/",
@@ -51,6 +53,8 @@ Migration redirect map (paste two columns from a spreadsheet, or use `->`). The 
 ```
 
 URL comparison for `matchesExpected` ignores case of scheme and host, default ports, a trailing slash and the `#fragment`; the query string must match.
+
+`siteHasSoft404` is `true`, `false`, or `null` when it was not tested: the URL ends on a home page (as above) or not on a 200, the test page got something other than 200, 404 or 410 (a bot wall, for example), or `detectSoft404` is off. It never changes `ok`: filter on it separately.
 
 ## Use cases
 
@@ -76,6 +80,8 @@ Results can be exported as CSV, Excel or JSON from the dataset, or pushed to Goo
 **Does it render JavaScript or follow meta refresh redirects?** No. It checks HTTP redirects (the `Location` header), which is what search engines treat as real redirects. JavaScript and `<meta refresh>` redirects are not followed.
 
 **Is it a GET or a HEAD request?** GET, because many servers answer HEAD differently. Only the headers are read; the body is not downloaded.
+
+**What does the soft 404 test cost the site?** One extra request per destination site and per run (plus its redirects), not one per URL. It tests the root of the site, so a section with its own error handling can behave differently.
 
 **Can it check sites behind a login or a bot wall?** No. It sends normal anonymous requests. Sites that block bots may answer 403 or 429; this is reported as is.
 
