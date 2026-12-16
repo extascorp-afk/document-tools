@@ -54,7 +54,7 @@ Migration redirect map (paste two columns from a spreadsheet, or use `->`). The 
 
 URL comparison for `matchesExpected` ignores case of scheme and host, default ports, a trailing slash and the `#fragment`; the query string must match.
 
-`siteHasSoft404` is `true`, `false`, or `null` when it was not tested: the URL ends on a home page (as above) or not on a 200, the test page got something other than 200, 404 or 410 (a bot wall, for example), or `detectSoft404` is off. It never changes `ok`: filter on it separately.
+`siteHasSoft404` is `true`, `false`, or `null` when it was not tested: the URL ends on a home page (as above) or not on a 200, the test page got something other than 200, 404 or 410 (a bot wall, for example) or no answer within 8 seconds, or `detectSoft404` is off. It never changes `ok`: filter on it separately.
 
 ## Use cases
 
