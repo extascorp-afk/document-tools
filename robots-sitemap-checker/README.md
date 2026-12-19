@@ -49,5 +49,5 @@ A bare domain is checked over HTTPS. Duplicates are checked once.
 - Only the site root `/robots.txt` is read. Subdomains are separate sites: pass them as separate inputs.
 - Sitemaps are read up to **5 MB** (after decompression). A larger file is reported as "not validated", not as valid. Sitemap index files are followed for up to 10 files per site in total, so a huge index is only partly checked.
 - The dead-link check requests at most 3 URLs per sitemap file: it is a smoke test, not a full link audit. Image, video and news sitemap extensions are not validated.
-- Sites that block automated clients (Cloudflare challenge, 403) are reported with their HTTP status.
+- Sites that block automated clients (Cloudflare challenge, 403) are reported with their HTTP status. A sample URL that answers 401, 403 or 429 is listed as "not checked", not as broken.
 - It sends normal GET requests with a clear User-Agent. Only check sites you are allowed to look at.
