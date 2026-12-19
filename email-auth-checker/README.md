@@ -5,7 +5,7 @@ Paste a list of domains and get, for each one, **how well its email is protected
 Everything comes from public DNS (plus the public MTA-STS policy file). No login, no browser, no proxy, no e-mail is sent.
 
 - **SPF**: the record, its final `all` qualifier, and the **total number of DNS lookups** after following every `include:` and `redirect=` (receivers reject SPF above 10, a common silent failure). Several SPF records, loops and broken includes are reported.
-- **DMARC**: policy (`none` / `quarantine` / `reject`), subdomain policy, `pct`, alignment, and the **domains** that receive aggregate reports (the local part of report addresses is masked: `mailto:*@domain`)
+- **DMARC**: policy (`none` / `quarantine` / `reject`), subdomain policy, `pct`, alignment, the parent's policy when a subdomain has no record of its own (`inheritedFrom`), and the **domains** that receive aggregate reports (the local part of report addresses is masked: `mailto:*@domain`)
 - **DKIM**: which selectors publish a key, from 19 common ones (Google Workspace, Microsoft 365, Mailchimp/Mandrill, Amazon SES, Zoho, Proton...) or your own list. Revoked keys (empty `p=`) do not count.
 - **MTA-STS** record and policy mode (`enforce` / `testing` / `none`), **TLS-RPT**, **BIMI** record and logo URL
 - **MX** hosts with priorities (a null MX is shown as an empty host)
@@ -51,7 +51,8 @@ A well configured domain (real run, MX list shortened):
     "pct": 100,
     "reportDomains": ["apify.com"],
     "alignmentSpf": "r",
-    "alignmentDkim": "r"
+    "alignmentDkim": "r",
+    "inheritedFrom": null
   },
   "dkim": {"checked": ["google", "selector1", "..."], "found": ["google"]},
   "mtaSts": {"record": "v=STSv1; id=29919a352ef9476a", "policyMode": "enforce"},
@@ -112,7 +113,7 @@ Results can be exported as CSV, Excel or JSON from the dataset, or pushed to Goo
 - **DKIM selectors cannot be listed from DNS.** If a domain signs with a selector that is not in the list, it is reported as "no DKIM key on the selectors tried". Add the selector (found in the `DKIM-Signature: s=` header of one of its e-mails) to `dkimSelectors`.
 - SPF macros (`%{i}`) are counted as one lookup but not followed. When SPF uses `redirect=`, `all` shows `redirect` and the target's own qualifier is not graded.
 - It reads DNS records; it does not send mail, test SMTP servers, check blocklists or verify that DKIM signatures actually validate.
-- DMARC is read on the exact name you give. For a subdomain without its own record, receivers fall back to the parent domain's DMARC: check the parent too.
+- For a subdomain without its own DMARC record, the nearest parent's record is used, as receivers do: `policy` is then the parent's `sp=` (else its `p=`) and `inheritedFrom` names the parent. Parents are tried one label at a time, without the Public Suffix List, and the newer `np=` tag is not read.
 - DNS answers are those seen from Apify's resolver at run time; a record changed minutes ago may not be visible yet.
 
 ## FAQ
